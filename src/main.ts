@@ -1,4 +1,5 @@
 import "./styles.css";
+import "./solvey.css";
 
 import type { PDFDocumentProxy } from "pdfjs-dist";
 
@@ -207,7 +208,7 @@ const pdfButton = h(
 const results = h(
   "section",
   { class: "results", "aria-labelledby": "results-heading" },
-  h("h3", { id: "results-heading" }, "Recognised text"),
+  h("h2", { id: "results-heading" }, "Recognised text"),
   confidence,
   h("label", { class: "visually-hidden", for: "result-text" }, "Recognised text"),
   textBox,
@@ -232,7 +233,13 @@ main.append(
   h(
     "section",
     { class: "panel", "aria-labelledby": "tool-heading" },
-    h("h2", { id: "tool-heading" }, "Turn images and scans into text"),
+    h(
+      "h1",
+      { id: "tool-heading" },
+      h("span", {}, "Image to text."),
+      " ",
+      h("b", {}, "In eleven languages."),
+    ),
     h(
       "p",
       { class: "panel__description" },
